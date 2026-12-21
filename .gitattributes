@@ -1,0 +1,5 @@
+# Retain the TypeScript source exactly as published by Project Nayuki.
+vendor/qrcodegen.ts -text whitespace=-trailing-space
+vendor/jsQR.js -text
+*.jpg binary
+*.png binary

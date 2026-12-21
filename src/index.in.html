@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="QR-Codes lokal im Browser gestalten und lesen. Mit Foto über die ganze Fläche, Logo, GiroCode, WLAN, vCard und WebMCP. Als PNG, SVG oder PDF speichern.">
+  <title>QR Studio – QR-Codes erstellen und lesen</title>
+  <link rel="icon" href="data:image/svg+xml;base64,{{favicon}}">
+  <style>{{style}}</style>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">{{symbols}}</svg>
+  <img hidden id="panda" alt="" src="data:image/jpeg;base64,{{panda}}">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <div class="wordmark">{{brand}}<span>QR Studio</span></div>
+      <nav aria-label="Werkzeuge">
+        <button id="read" class="button subtle" aria-label="QR-Code lesen" title="QR-Code aus Bild lesen">{{i:scan-qr-code}}<span>QR-Code lesen</span></button>
+        <button id="webmcp" class="button subtle" aria-label="WebMCP" title="WebMCP und KI-Assistenten">{{i:bot}}<span>WebMCP</span><i class="indicator" hidden></i></button>
+        <span class="divider"></span>
+        <a class="button icon-only flat" href="https://github.com/GodModeAI2025/qr-studio" rel="noopener noreferrer" target="_blank" aria-label="Projekt auf GitHub (neuer Tab)" title="Projekt auf GitHub">{{github}}</a>
+        <button id="menu" class="button icon-only flat" aria-label="Weitere Werkzeuge" title="Weitere Werkzeuge">{{i:ellipsis}}</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap stage">
+    <section class="builder" aria-label="QR-Code bearbeiten">
+      <div class="content" id="inhalt" tabindex="-1">
+        <div class="heading"><h1>QR-Code erstellen</h1>
+          <button class="button flat small" id="reset">{{i:refresh-ccw}}Neu</button>
+        </div>
+        <div id="types" role="group" aria-label="Inhalt auswählen"></div>
+        <div id="fields"></div>
+        <p id="typeNote" class="hint" hidden></p>
+        <p id="error" class="error" role="alert" hidden></p>
+        <section id="payment" aria-label="Zahlungsdaten kontrollieren" hidden>
+          <h2>{{i:landmark}} Zahlungsdaten</h2><dl class="facts" id="paymentData"></dl>
+          <p>Vergleiche Empfänger, IBAN, Betrag und Verwendungszweck mit der Rechnung. Eine Überweisung gibst du ausschließlich in deiner Banking-App frei.</p>
+        </section>
+      </div>
+      <div class="customize" id="gestaltung" tabindex="-1">
+        <div class="heading"><h2>Gestaltung</h2><button class="button flat small" id="restore" title="Gestaltung zurücksetzen" aria-label="Gestaltung zurücksetzen">{{i:undo-2}}</button></div>
+        <div id="designs" role="group" aria-label="Stil">
+          <button data-style="classic" aria-pressed="false">{{mini:classic}}Klassisch</button>
+          <button data-style="photo" aria-pressed="true">{{mini:photo}}Bild im Code</button>
+          <button data-style="logo" aria-pressed="false">{{mini:logo}}Logo mittig</button>
+        </div>
+        <div id="photoPanel">
+          <div class="picker" id="drop">
+            <img id="thumb" alt="" width="50" height="50">
+            <div class="picker-info"><strong id="imageTitle">Roter Panda</strong><span id="imageSubtitle">Beispielbild</span></div>
+            <button class="button normal" id="choose">{{i:image-plus}}<span>Eigenes Bild</span></button>
+            <button class="button icon-only flat" id="editImage" title="Bildausschnitt anpassen" aria-label="Bildausschnitt anpassen">{{i:crop}}</button>
+          </div>
+          <div class="slider" id="strengthRow">
+            <label for="strength">Bildanteil</label>
+            <input id="strength" data-opt="strength" type="range" min="0" max="100">
+            <output for="strength" id="v-strength"></output>
+          </div>
+          <div class="slider" id="logoRow" hidden>
+            <label for="logo">Logogröße</label><input id="logo" data-opt="logo" type="range" min="10" max="22"><output for="logo" id="v-logo"></output>
+          </div>
+          <p class="hint" id="photoHelp">Ziehe ein Bild hierher oder wähle eine Datei aus. Das Original bleibt auf deinem Gerät.</p>
+        </div>
+        <div id="paymentHint" class="callout" hidden>
+          {{i:shield-check}}<div><strong>Festes GiroCode-Format</strong><p>Schwarz auf Weiß, vier Module Rand, Fehlerkorrektur M und UTF-8. Die Gestaltung für deine anderen Codes bleibt erhalten.</p></div>
+        </div>
+        <details id="colors" class="row">
+          <summary>{{i:palette}}<span>Farben &amp; Formen</span><span class="swatches" aria-hidden="true"><i></i><i></i></span>{{i:chevron-down}}</summary>
+          <div class="grid detail">
+            <div id="colorControls" class="full grid">
+              <div id="presets" role="group" class="full" aria-label="Farbauswahl"></div>
+              <label>Codefarbe<span class="color"><input data-opt="ink" id="ink" type="color" aria-label="Codefarbe"><span id="v-ink"></span></span></label>
+              <label>Hintergrund<span class="color"><input data-opt="paper" id="paper" type="color" aria-label="Hintergrundfarbe"><span id="v-paper"></span></span></label>
+              <label class="check full"><input type="checkbox" id="transparent" data-opt="transparent">Transparenter Hintergrund</label>
+              <p class="full hint" id="contrast"></p>
+              <label>Module<select data-opt="shape" id="shape"><option value="square">Eckig</option><option value="soft">Abgerundet</option><option value="dots">Punkte</option></select></label>
+            </div>
+            <div class="hint full" id="photoInk">Der Bildmodus nutzt für hohen Kontrast schwarze und weiße Punkte. Farbe und Modulform wählst du bei „Klassisch“ oder „Logo mittig“.</div>
+            <label>Suchmarken<select data-opt="eyes" id="eyes"><option value="square">Eckig</option><option value="soft">Abgerundet</option></select></label>
+          </div>
+        </details>
+        <details id="framing" class="row">
+          <summary>{{i:focus}}<span>Rahmen &amp; Text</span><small id="frameLabel"></small>{{i:chevron-down}}</summary>
+          <div class="grid detail">
+            <label>Rahmen<select id="frame" data-opt="frame"><option value="none">Ohne</option><option value="line">Kontur</option><option value="bottom">Text unten</option><option value="top">Text oben</option></select></label>
+            <label for="quiet">Rand in Modulen<select id="quiet" data-opt="quiet" data-number></select></label>
+            <label id="captionRow" class="full" hidden>Rahmentext<input type="text" data-opt="caption" id="caption" maxlength="32" autocomplete="off"></label>
+          </div>
+        </details>
+        <details id="engine" class="row">
+          <summary>{{i:sliders-horizontal}}<span>QR-Technik</span><small id="eccLabel"></small>{{i:chevron-down}}</summary>
+          <div class="grid detail">
+            <label>Fehlerkorrektur<select id="ecc" data-opt="ecc"><option value="auto">Automatisch</option><option value="L">L · ca. 7 %</option><option value="M">M · ca. 15 %</option><option value="Q">Q · ca. 25 %</option><option value="H">H · ca. 30 %</option></select></label>
+            <label>QR-Version<select id="version" data-opt="version" data-number><option value="0">Automatisch</option></select></label>
+            <label>Codierung<select id="encoding" data-opt="encoding"><option value="auto">Automatisch</option><option value="byte">UTF-8 ohne ECI</option><option value="utf8">UTF-8 mit ECI</option><option value="alnum">Alphanumerisch</option><option value="numeric">Ziffern</option></select></label>
+            <label>Maske<select id="mask" data-opt="mask" data-number><option value="-1">Automatisch</option></select></label>
+            <p class="hint full" id="techHint"></p>
+          </div>
+        </details>
+        <p class="error" id="designError" role="alert" hidden></p>
+      </div>
+    </section>
+    <section class="preview card" id="vorschau" aria-label="Vorschau und Download" tabindex="-1">
+      <div class="heading"><h2>Vorschau</h2>
+        <button class="status" id="status" title="Details zum Lesetest" data-state="progress" aria-live="polite">{{i:scan-line}}Prüfe …</button>
+        <button class="button flat icon-only" id="large" title="Vorschau vergrößern" aria-label="Vorschau vergrößern" disabled>{{i:maximize-2}}</button>
+      </div>
+      <div id="studio" aria-busy="true">
+        <div class="mount" hidden><div class="brackets"></div><img id="preview" alt="QR-Code"></div>
+        <div id="empty">{{i:qr-code}}<span id="emptyText">Vorschau wird erstellt …</span></div>
+      </div>
+      <div id="technical"><span id="details">Lokale Verarbeitung</span><button class="inline" id="inspect" disabled>{{i:eye}}Inhalt</button></div>
+      <p class="hint adjust" id="adjust" hidden></p>
+      <div class="grid download-fields">
+        <label for="format">Dateiformat<select id="format"><option value="png">PNG</option><option value="svg">SVG</option><option value="pdf">PDF</option><option value="jpg">JPG</option><option value="webp">WebP</option></select></label>
+        <label id="sizeField" for="size">Breite<select id="size"><option value="512">512 px</option><option value="1024" selected>1.024 px</option><option value="2048">2.048 px</option><option value="3072">3.072 px</option><option value="4096">4.096 px</option><option value="other">Eigene Breite</option></select></label>
+        <label id="customField" class="full" hidden>Breite in Pixel<input type="number" id="custom" min="256" max="4096" value="800"></label>
+        <label id="paperField" hidden>Breite in mm<input type="number" id="mm" min="20" max="200" value="80"></label>
+        <p id="formatHint" class="hint full" hidden></p>
+        <p class="error full" id="sizeError" hidden></p>
+      </div>
+      <div class="main-actions">
+        <button id="download" class="button primary" disabled>{{i:download}}<span>PNG herunterladen</span></button>
+        <button id="copy" class="button normal icon-only" aria-label="QR-Code als PNG kopieren" title="QR-Code als PNG kopieren" disabled>{{i:copy}}</button>
+      </div>
+      <div class="second-actions">
+        <button class="button flat small" id="save" disabled>{{i:save}}Projekt speichern</button>
+        <button class="button flat small" id="print" disabled>{{i:printer}}Drucken</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>{{i:shield-check}}Lokal im Browser</span>
+    <button class="inline" id="browserTest">Browser testen</button>
+    <button class="inline" id="offline">{{i:hard-drive-download}}Offline-HTML</button>
+    <button class="inline" id="about">Datenschutz &amp; Lizenzen</button>
+  </footer>
+  <nav class="phone-nav" aria-label="Direkt zum Abschnitt">
+    <a href="#inhalt">{{i:layers}}Inhalt</a><a href="#gestaltung">{{i:palette}}Gestaltung</a><a href="#vorschau">{{i:download}}Ausgabe</a>
+  </nav>
+  <input type="file" id="pick" hidden>
+  <dialog id="dialog" aria-labelledby="modalHeading">
+    <div class="heading"><h2 id="modalHeading"></h2><button aria-label="Schließen" title="Schließen" class="button flat icon-only" id="close">{{i:x}}</button></div>
+    <div id="modalBody"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <section id="printing" aria-label="Druckansicht" hidden></section>
+  <template id="attribution"><pre>{{licenses}}</pre></template>
+  <noscript>Bitte aktiviere JavaScript in deinem Browser. Das Studio arbeitet lokal und benötigt keinen Server.</noscript>
+  <script id="reader">{{reader}}</script>
+  <script id="application">{{app}}</script>
+</body>
+</html>

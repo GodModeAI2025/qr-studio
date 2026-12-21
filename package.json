@@ -1,0 +1,26 @@
+{
+  "name": "qr-studio",
+  "description": "Lokal nutzbares QR-Studio mit Bildmodus, GiroCode und WebMCP",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs --check && node --test tests/*.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:webmcp": "node tests/webmcp.cjs",
+    "test:layout": "node tests/layout.cjs",
+    "test:mobile": "node tests/mobile.cjs",
+    "test:limits": "node tests/boundaries.cjs",
+    "test:photo": "node tests/photo.cjs",
+    "test:flows": "node tests/flows.cjs",
+    "test:all": "npm test && npm run test:browser && npm run test:webmcp && npm run test:layout && npm run test:mobile && npm run test:limits && npm run test:photo && npm run test:flows",
+    "vendor": "node tools/vendor.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "jsqr": "1.4.0",
+    "lucide-static": "1.94.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3"
+  }
+}
