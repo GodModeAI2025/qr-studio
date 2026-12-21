@@ -8,7 +8,7 @@ fs.mkdirSync(out,{recursive:true});
 const save=(name,value)=>fs.writeFileSync(path.join(out,name),typeof value==='string'?value:JSON.stringify(value,null,2));
 const url=process.env.QR_URL||pathToFileURL(path.resolve('index.html')).href;
 const engines=(process.env.ENGINES||'chromium,webkit').split(',');
-const image=path.resolve('assets/panda.jpg');
+const image=path.resolve('assets/papageitaucher.jpg');
 async function launch(name,experimental=false){
   if(name==='webkit')return webkit.launch();
   return chromium.launch({

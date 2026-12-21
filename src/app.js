@@ -31,7 +31,7 @@ const palette=[
   ['Terrakotta','#7f3015','#fff9ec']
 ];
 const first=()=>({id:'link',drafts:{link:{url:sample}},s:{...Codec.defaults},meta:Formats.newMeta(),
-  source:$('#panda'),imageName:'Roter Panda',example:true});
+  source:$('#sampleImage'),imageName:'Papageitaucher',example:true});
 let state,offline,previewURL='',ready=null,revision=0,debounce,processing=false;
 let imageRequest=0,lastFailure='',lastInput=false;
 const data=()=>state.drafts[state.id];
@@ -141,8 +141,9 @@ function drawSettings(){
   hide('#photoPanel',g||(!photo&&!logo));
   if(g)return;
   all('#designs button').forEach(el=>el.setAttribute('aria-pressed',s.style===el.dataset.style));
-  const demo=state.source===$('#panda');
+  const demo=state.source===$('#sampleImage');
   write('#imageTitle',state.imageName);
+  $('#imageTitle').toggleAttribute('data-example',demo);
   write('#imageSubtitle',demo?'Beispielbild':'Eigenes Bild');
   write('#choose span',demo?(logo?'Eigenes Logo':'Eigenes Bild'):'Bild ändern');
   write('#photoHelp',photo?'Bild ablegen oder einfügen. Teste den fertigen Code vor dem Druck mit deinem Handy.':'Für ein Logo sind PNGs mit transparentem Hintergrund ideal. Verwende ein eigenes Bild oder ziehe es hierher.');

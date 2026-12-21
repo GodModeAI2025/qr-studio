@@ -43,7 +43,7 @@ const notices=[
   'Lucide Static 1.94.0 · Auswahl als SVG-Symbole, einschließlich Feather-Beiträgen\nhttps://lucide.dev/license',
   read(join(icons,'LICENSE')),
   'GitHub-Zeichen · https://github.com/logos\nDas Zeichen gehört GitHub, Inc. Es verweist ausschließlich auf das Projekt bei GitHub.',
-  'Beispielfoto · Red Panda (32154165306) · Mathias Appel · CC0 1.0\nhttps://commons.wikimedia.org/wiki/File:Red_Panda_(32154165306).jpg\nhttps://creativecommons.org/publicdomain/zero/1.0/\nVerwendet wird die 1280-Pixel-Fassung. Der Ausschnitt und das QR-Muster entstehen im Browser.',
+  'Beispielbild · Papageitaucher\nFür QR Studio mit OpenAI Imagegen erzeugt. Die lokale Bilddatei liegt unter assets/papageitaucher.jpg. Nur das Beispielmotiv wurde generiert. Zuschnitt und QR-Muster entstehen im Browser.',
   'Gestaltungsreferenzen · Apple Design Skill · Peilin Wu\nhttps://github.com/dickwu/apple-design-skill/tree/eb3fb3a0dccdd957c53a48a28c258cd9163d942b',
   read('vendor/design-wu.LICENSE'),
   'Apple Design · Emil Kowalski\nhttps://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/apple-design',

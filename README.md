@@ -1,12 +1,12 @@
 # QR Studio
 
-**[QR Studio im Browser öffnen](https://godmodeai2025.github.io/qr-studio/)** · [Beispiel mit Foto ansehen](docs/QR-Studio.png) · [Prüfung und Grenzen](docs/PRUEFUNG.md) · [Komponenten und Lizenzen](THIRD_PARTY.txt)
+**[QR Studio im Browser öffnen](https://godmodeai2025.github.io/qr-studio/)** · [Bild-QR ansehen](docs/QR-Studio.png) · [Prüfung und Grenzen](docs/PRUEFUNG.md) · [Komponenten und Lizenzen](THIRD_PARTY.txt)
 
-QR Studio erstellt statische QR-Codes für den Druck und den Bildschirm. Die komplette Anwendung einschließlich Foto, QR-Generator, Leser und Symbolen steckt in [index.html](index.html). Öffne sie im Browser oder wähle auf der Seite **Offline-HTML**. Die heruntergeladene App enthält das Beispiel und keine persönlichen Eingaben. Sie funktioniert auch ohne Internet und ohne Konto.
+QR Studio erstellt statische QR-Codes für den Druck und den Bildschirm. Die komplette Anwendung einschließlich Beispielbild, QR-Generator, Leser und Symbolen steckt in [index.html](index.html). Öffne sie im Browser oder wähle auf der Seite **Offline-HTML**. Die heruntergeladene App enthält das Beispiel und keine persönlichen Eingaben. Sie funktioniert auch ohne Internet und ohne Konto.
 
-<a href="https://godmodeai2025.github.io/qr-studio/"><img src="docs/QR-Studio.png" width="300" height="300" alt="Ein roter Panda als vollflächiger QR-Code mit dem Link zu QR Studio"></a>
+<a href="https://godmodeai2025.github.io/qr-studio/"><img src="docs/QR-Studio.png" width="300" height="300" alt="Ein Papageitaucher als vollflächiger QR-Code mit dem Link zu QR Studio"></a>
 
-Das Beispiel wurde mit der App erzeugt. Das [Originalfoto von Mathias Appel](https://commons.wikimedia.org/wiki/File:Red_Panda_(32154165306).jpg) ist unter CC0 freigegeben.
+Das [Beispielbild „Papageitaucher“](assets/papageitaucher.jpg) wurde eigens für QR Studio erzeugt. Es ist in der HTML-Datei enthalten und funktioniert offline. Den QR-Code oben erzeugt die App aus diesem Motiv. Unter **Bildausschnitt anpassen → Beispielbild nutzen** kannst du nach einem eigenen Upload zum Papageitaucher zurückkehren. [Herkunft des Motivs](docs/Motiv.md)
 
 ## Einen Code gestalten
 

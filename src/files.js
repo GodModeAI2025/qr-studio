@@ -166,7 +166,7 @@ const Files=(()=>{
     // Store only active fields and, when needed, a bounded raster. No EXIF or other drafts.
     const data={format:'qr-studio',version:1,typ:code.id,felder:values,stil:code.s};
     if(code.id==='termin')data.termin={...meta,zeit:code.text.split('\r\n').filter(v=>/^DT(?:START|END)/.test(v))};
-    if(usesImage&&source!==document.getElementById('panda'))data.bild=Render.scale(source,2000,false).toDataURL('image/png');
+    if(usesImage&&source!==document.getElementById('sampleImage'))data.bild=Render.scale(source,2000,false).toDataURL('image/png');
     return new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   }
   async function openProject(file){
@@ -186,7 +186,7 @@ const Files=(()=>{
     if(id==='termin'&&JSON.stringify(obj.termin.zeit)!==JSON.stringify(content.split('\r\n').filter(v=>/^DT(?:START|END)/.test(v))))
       throw Error('Die Ortszeit weicht vom gespeicherten Termin ab. Öffne das Projekt in der ursprünglichen Zeitzone.');
     const {s:style}=Codec.encode(id,content,s);
-    let source=document.getElementById('panda');
+    let source=document.getElementById('sampleImage');
     if(obj.bild!==undefined){
       if(style.style==='classic'||typeof obj.bild!=='string'||!/^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(obj.bild))invalid();
       const raw=atob(obj.bild.split(',')[1]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));

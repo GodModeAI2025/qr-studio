@@ -10,7 +10,7 @@ const assets={
   reader:read('vendor/jsQR.js'),
   app:"(()=>{\n'use strict';\n"+files.map(f=>read(f)).join('\n;\n')+'\n})();',
   symbols:read('assets/icons.svg'),
-  brand:read('assets/brand.svg'),favicon:b64('assets/brand.svg'),panda:b64('assets/panda.jpg'),
+  brand:read('assets/brand.svg'),favicon:b64('assets/brand.svg'),sample:b64('assets/papageitaucher.jpg'),
   github:read('assets/github.svg'),licenses:escape(read('THIRD_PARTY.txt'))
 };
 if(/<\/script/i.test(assets.reader+assets.app))throw Error('Inline-Skript enthält ein unerwartetes End-Tag.');

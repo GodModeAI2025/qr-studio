@@ -58,7 +58,7 @@ function stageDraft(args){
     state.id=id;state.drafts[id]={...Formats.empty(id),...d};state.s=design;
     if(id==='termin')state.meta=meta;
     if(id==='link')state.example=false;
-    if(design.style==='photo'){state.source=$('#panda');state.imageName='Roter Panda';cached=null}
+    if(design.style==='photo'){state.source=$('#sampleImage');state.imageName='Papageitaucher';cached=null}
     closeModal();rebuild();$('#inhalt').scrollIntoView();$('#inhalt').focus({preventScroll:true});
   };
   $('#decline').focus();

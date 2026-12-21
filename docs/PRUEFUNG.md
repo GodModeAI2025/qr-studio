@@ -1,6 +1,6 @@
 # QR Studio · Prüfung
 
-Stand der eigenständigen HTML-Datei vom 21. Dezember 2026. SHA-256 von `index.html` ist `a3f639b0dbcec811d0881422ea032d2d2edab82ccced18b633a3b19aa22f7993`. Die Datei enthält 926.960 Byte.
+Stand der eigenständigen HTML-Datei vom 21. Dezember 2026. SHA-256 von `index.html` ist `3b93cd0cff8527a7d418ecfb06b5c3d503f6323faa75dffafd510968f6fc6da9`. Die Datei enthält 1.069.083 Byte.
 
 ## So wurde geprüft
 
@@ -11,7 +11,7 @@ Die Anwendung wurde in einer frischen Kopie mit Node.js 24.19.0 aus den festgesc
 | Inhalte und Formate | 13 Node-Testgruppen einschließlich Zeichenkodierung, Trennzeichen in Feldwerten, Kontaktformaten, Kalenderdaten, XML-Ausgabe, Farbkontrast und QR-Kapazitäten |
 | GiroCode | Die Varianten 001 und 002, offene Beträge, 0,01 € bis 999.999.999,99 €, BIC-Pflicht, RF-Prüfziffer, Zwecktext sowie der Übergang von 331 zu 332 Byte wurden geprüft. Die 331-Byte-Ausgabe verwendet Version 13-M. Falsche Prüfziffern, zu viele Dezimalstellen und unvereinbare Angaben führen zu einer Sperre. |
 | Oberfläche | Chromium 161 und WebKit 27.2 mit lokal geöffneter HTML-Datei, nach dem Laden offline. Elf Inhaltstypen, Upload, eigenes Bild, Zuschnitt, Form, Farben, Transparenz, Rahmen, Projektdatei, QR-Leser, Offline-Kopie und Browserprüfung wurden bedient. |
-| Ausgaben | 27 Chromium- und 26 WebKit-Dateien aus der Bedienprüfung wurden mit ZXing-C++ nachgelesen. WebKit bot in dieser Umgebung keinen WebP-Encoder an. PNG, JPG, SVG und PDF wurden in beiden Browsern geprüft. Die GiroCode-PNGs wurden auf reine Schwarz-Weiß-Pixel ohne Transparenz geprüft. |
+| Ausgaben | Je 27 Dateien aus Chromium und Chrome sowie 26 aus WebKit aus der Bedienprüfung wurden mit ZXing-C++ nachgelesen. WebKit bot in dieser Umgebung keinen WebP-Encoder an. PNG, JPG, SVG und PDF wurden in beiden Browsern geprüft. Die GiroCode-PNGs wurden auf reine Schwarz-Weiß-Pixel ohne Transparenz geprüft. |
 | Belastungsfälle | Je Browser 64 Durchläufe. Darunter sind alle 40 Versionen, alle acht Masken, 7.089 Ziffern, 4.296 alphanumerische Zeichen und 2.953 Byte sowie Bild- und Druckgrößen. Für 29 Downloads pro Browser wurde zusätzlich die Bytefolge unabhängig kontrolliert. |
 | Foto | 180 gerenderte QR-Ausschnitte. Pro Browser drei Links, fünf Bildstufen, 320, 390 und 1.360 Pixel Fensterbreite und einfache oder doppelte Pixeldichte. Der unabhängige Leser prüft auf identische Bytes. |
 | Touch | Je drei emulierte Touchprofile mit 320, 390 und 820 Pixel Breite in beiden Browsern. Eingaben, Abschnittswechsel, sichtbare Auswahl, Zuschnitt, große Vorschau, Dateiausgabe, Menü und Zurücksetzen. Alle zwölf Foto- und GiroCode-Dateien wurden zusätzlich unabhängig nachgelesen. |
@@ -20,7 +20,11 @@ Die Anwendung wurde in einer frischen Kopie mit Node.js 24.19.0 aus den festgesc
 | Layout | 156 Konfigurationen je Browser mit 13 Fensterbreiten zwischen 320 und 1.536 Pixeln, heller und dunkler Oberfläche, Dialogen, ausgeklappten Optionen, verschiedenen Inhalten und einer Probe mit 135 % Schriftgröße. Die gemessenen Elemente blieben innerhalb der getesteten Grenzen. |
 | Zugänglichkeit | Je Browser zehn Ansichten mit axe-core 4.14.1 und den Tags WCAG 2 A/AA bis 2.2. Keine automatisch erkannten Verstöße in diesen Ansichten. Die Kontrastprüfung meldete auch manuell zu beurteilende Elemente. Separat berechnete 17 Text- und Hintergrundpaare je Farbschema erreichten mindestens 5,15∶1 im hellen und 7,15∶1 im dunklen Modus. |
 
-Die App nutzt jsQR lokal. **Alle 312 unabhängigen Leseproben mit ZXing-C++ 2.3.0 stimmten bytegenau überein.** Dazu gehören 180 Bildschirmaufnahmen, 53 reguläre Ausgaben, 58 Grenzfälle, 12 Touch-Downloads sowie neun Proben aus ZIP-Dateien, Druck und Zwischenablage. Bei SVG wurden die tatsächlichen Dateien im Browser gerastert, bei PDF mit Poppler. Bei Transparenz wurde über Weiß gelesen. Die Tests vergleichen auch Zeilenenden und UTF-8-Bytes und prüfen bei EPC den Fehlerkorrekturwert M.
+Die App nutzt jsQR lokal. **Alle 342 unabhängigen Leseproben mit ZXing-C++ 2.3.0 stimmten bytegenau überein.** Dazu gehören 180 Bildschirmaufnahmen, 80 reguläre Ausgaben, drei Ausgaben des Papageitauchers, 58 Grenzfälle, 12 Touch-Downloads sowie neun Proben aus ZIP-Dateien, Druck und Zwischenablage. Bei SVG wurden die tatsächlichen Dateien im Browser gerastert, bei PDF mit Poppler. Bei Transparenz wurde über Weiß gelesen. Die Tests vergleichen auch Zeilenenden und UTF-8-Bytes und prüfen bei EPC den Fehlerkorrekturwert M.
+
+## Eigenes Beispielmotiv
+
+Die JPEG-Datei des [Papageitauchers](Motiv.md) ist in der HTML-Datei eingebettet. Nach der ersten Probe mit 320 Pixeln erhielt die ausgeblendete Beschriftung mehr Platz. Der Name und die Auswahl sind bei 320, 390 und 1.380 Pixeln in Chrome, Chromium und WebKit sichtbar. Die Offline-Kopie enthielt jeweils dasselbe JPEG und den unveränderten Beispiellink. Der [Bild-QR](QR-Studio.png) im Repository kommt direkt aus dem Chromium-Export und kodiert die Projektseite.
 
 ## Befunde und Korrekturen
 
@@ -46,6 +50,9 @@ npx playwright install chromium webkit
 npm run vendor
 npm run build
 npm run test:all
+# Zusätzlicher Durchlauf bei gesetztem CHROME
+ENGINES=chrome node tests/browser.cjs
+ENGINES=chrome node tests/motif.cjs
 python3 -m venv .venv
 .venv/bin/python -m pip install zxing-cpp==2.3.0 Pillow==11.3.0
 .venv/bin/python tests/decode.py test-results
