@@ -62,7 +62,10 @@ async function run(b,name){
     if(url.startsWith('file:'))await c.setOffline(true);
     await shot(p,name+'-start');
     const sample='https://example.org/';
-    const first=await saveQR('panda','png',sample);
+    assert.equal(await p.locator('#imageTitle').textContent(),'Papageitaucher');
+    const embedded=await p.locator('#sampleImage').getAttribute('src');
+    assert.equal(embedded,'data:image/jpeg;base64,'+fs.readFileSync(image).toString('base64'));
+    const first=await saveQR('papageitaucher','png',sample);
     await press('#read');await upload('#pickRead',first);
     await p.locator('#found').waitFor();
     assert.equal(await p.locator('#raw').textContent(),sample);
@@ -76,7 +79,7 @@ async function run(b,name){
     await saveQR('photo','pdf',link);
     await saveQR('photo','jpg',link);
     if(await p.evaluate(()=>document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp')))await saveQR('photo','webp',link);
-    await upload('#choose',image);await p.locator('#imageTitle').filter({hasText:'panda.jpg'}).waitFor();
+    await upload('#choose',image);await p.locator('#imageTitle').filter({hasText:'papageitaucher.jpg'}).waitFor();
     await ok(p);await press('#editImage');await press('#right');await setRange('zoom',135);
     await setRange('x',22);await setRange('y',-17);await press('#apply');await ok(p);
     await setRange('strength',95);await ok(p);
@@ -92,6 +95,7 @@ async function run(b,name){
     assert.equal(await data(p),link);assert.equal(await p.locator('#imageTitle').textContent(),'Projektbild');
     await saveQR('project','png',link);
     await press('#editImage');await press('#samplePic');await ok(p);
+    assert.equal(await p.locator('#imageTitle').textContent(),'Papageitaucher');
     await style('logo');await setRange('logo',20);await ok(p);
     await saveQR('logo','png',link);await saveQR('logo','svg',link);
     await style('classic');
@@ -152,7 +156,7 @@ async function run(b,name){
     const checks=await p.locator('#modalBody .facts').textContent();console.log(checks);
     assert.match(checks,/QR-Code und LesetestBestandenFoto-QRBestanden/);
     await p.keyboard.press('Escape');
-    await press('#about');await press('#modalBody summary');assert.match(await p.locator('#licenses').textContent(),/Mathias Appel/);await press('#close');
+    await press('#about');await press('#modalBody summary');assert.match(await p.locator('#licenses').textContent(),/Papageitaucher/);await press('#close');
     await press('#large');assert.ok(await p.locator('.big-code').isVisible());await p.keyboard.press('Escape');
     await press('#menu');await press('[data-tool="5"]');assert.match(await p.locator('#modalBody').textContent(),/GiroCode/);await press('#close');
     await press('#webmcp');say('WebMCP normal · '+await p.locator('#mcpStatus').textContent());await press('#close');

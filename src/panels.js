@@ -64,7 +64,7 @@ async function setImage(file){
   }catch(e){if(request===imageRequest)notify(e.message)}
 }
 function editImage(){
-  const cfg={...state.s},samplePic=state.source===$('#panda');
+  const cfg={...state.s},samplePic=state.source===$('#sampleImage');
   const controls=[['zoom','Zoom',100,300],['x','Horizontal',-100,100],['y','Vertikal',-100,100]];
   modal('crop','Bildausschnitt',`<img id="cropView" alt="Gewählter Bildausschnitt">
     <div class="crop-actions">
@@ -92,7 +92,7 @@ function editImage(){
   for(const [k,amount] of [['left',270],['right',90]])$('#'+k).onclick=()=>{cfg.angle=(cfg.angle+amount)%360;cfg.x=cfg.y=0;paint()};
   $('#center').onclick=()=>{Object.assign(cfg,{x:0,y:0,zoom:100,angle:0});paint()};
   if(!samplePic)$('#samplePic').onclick=()=>{
-    state.source=$('#panda');state.imageName='Roter Panda';cached=null;resetCrop();closeModal();
+    state.source=$('#sampleImage');state.imageName='Papageitaucher';cached=null;resetCrop();closeModal();
     drawSettings();thumbnail();refresh(0,true);
   };
   $('#apply').onclick=()=>{state.s=cfg;closeModal();thumbnail();refresh(0)};
@@ -207,7 +207,7 @@ async function loadProject(file){
     if(rev!==revision)return notify('Eingabe geändert. Öffne das Projekt erneut.');
     confirmAction('Projekt öffnen?',Formats.types[next.id].name+' laden und die Entwürfe in diesem Tab ersetzen? Das Studio führt den Inhalt der Datei nicht aus.','Projekt öffnen',()=>{
       state={...first(),id:next.id,meta:next.meta,s:next.style,example:false,drafts:{[next.id]:{...Formats.empty(next.id),...next.values}},
-        source:next.source,imageName:next.source===$('#panda')?'Roter Panda':'Projektbild'};
+        source:next.source,imageName:next.source===$('#sampleImage')?'Papageitaucher':'Projektbild'};
       if(next.id!=='link')state.drafts.link=Formats.empty('link');
       cached=null;$('#thumb').removeAttribute('src');rebuild();$('#inhalt').scrollIntoView();
     });
@@ -243,7 +243,7 @@ function helpPanel(){
 function aboutPanel(){
   modal('about','Datenschutz & Lizenzen',`<p>Das Studio berechnet und liest Codes in diesem Tab. Es speichert deine Daten weder im Verlauf der App noch in einer Cloud. QR-Codes, gespeicherte Projekte und Kopien in der Zwischenablage können vertrauliche Daten enthalten.</p>
   <p>Beim Aufruf der Website erhält der Hosting-Anbieter die üblichen Verbindungsdaten. Die Offline-Datei funktioniert ohne Internet. Externe Links öffnen sich nur durch deine Auswahl. Browser-Erweiterungen und von dir genutzte Assistenten können eigene Zugriffsrechte haben.</p>
-  <h3>Bild und Code</h3><p>„Red Panda“ von Mathias Appel, CC0. Dein Foto wird lokal zugeschnitten und mit Modulen kombiniert. Es wird nicht durch KI neu gezeichnet.</p>
+  <h3>Bild und Code</h3><p>Das Beispielbild „Papageitaucher“ wurde für QR Studio mit OpenAI Imagegen erzeugt und ist in der HTML-Datei enthalten. Dein Foto wird lokal zugeschnitten und mit Modulen kombiniert. Es wird nicht durch KI neu gezeichnet.</p>
   <details class="row"><summary><span>Quellen &amp; Lizenztexte</span>${icon('chevron-down')}</summary><div id="licenses"></div></details>
   <p><a href="https://github.com/GodModeAI2025/qr-studio" target="_blank" rel="noopener noreferrer">Quellcode auf GitHub</a></p>`);
   $('#licenses').append($('#attribution').content.cloneNode(true));
@@ -257,7 +257,7 @@ async function browserTest(){
     const ok=await Reader.check(svg,code);
     results.push(['QR-Code und Lesetest',ok?'Bestanden':'Nicht lesbar']);
     const photo=Codec.encode('text','Studio',{style:'photo',strength:48});
-    const pic=Render.crop($('#panda'),photo.s,360);
+    const pic=Render.crop($('#sampleImage'),photo.s,360);
     results.push(['Foto-QR',await Reader.check(Render.svg(photo,pic),photo)?'Bestanden':'Nicht lesbar']);
     for(const format of ['png','jpg','webp','pdf','svg']){
       try{await Files.prepare({code,picture:''},format,format==='pdf'?65:512);results.push([Files.names[format],'Bestanden'])}

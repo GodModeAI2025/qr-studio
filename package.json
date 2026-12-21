@@ -12,8 +12,9 @@
     "test:limits": "node tests/boundaries.cjs",
     "test:photo": "node tests/photo.cjs",
     "test:flows": "node tests/flows.cjs",
-    "test:all": "npm test && npm run test:browser && npm run test:webmcp && npm run test:layout && npm run test:mobile && npm run test:limits && npm run test:photo && npm run test:flows",
-    "vendor": "node tools/vendor.mjs"
+    "test:all": "npm test && npm run test:browser && npm run test:webmcp && npm run test:layout && npm run test:mobile && npm run test:limits && npm run test:photo && npm run test:flows && npm run test:motif",
+    "vendor": "node tools/vendor.mjs",
+    "test:motif": "node tests/motif.cjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

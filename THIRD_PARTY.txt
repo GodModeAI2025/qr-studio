@@ -283,10 +283,8 @@ SOFTWARE.
 GitHub-Zeichen · https://github.com/logos
 Das Zeichen gehört GitHub, Inc. Es verweist ausschließlich auf das Projekt bei GitHub.
 
-Beispielfoto · Red Panda (32154165306) · Mathias Appel · CC0 1.0
-https://commons.wikimedia.org/wiki/File:Red_Panda_(32154165306).jpg
-https://creativecommons.org/publicdomain/zero/1.0/
-Verwendet wird die 1280-Pixel-Fassung. Der Ausschnitt und das QR-Muster entstehen im Browser.
+Beispielbild · Papageitaucher
+Für QR Studio mit OpenAI Imagegen erzeugt. Die lokale Bilddatei liegt unter assets/papageitaucher.jpg. Nur das Beispielmotiv wurde generiert. Zuschnitt und QR-Muster entstehen im Browser.
 
 Gestaltungsreferenzen · Apple Design Skill · Peilin Wu
 https://github.com/dickwu/apple-design-skill/tree/eb3fb3a0dccdd957c53a48a28c258cd9163d942b
